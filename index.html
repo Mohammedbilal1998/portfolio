@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Mohammed Bilal, software developer specializing in cloud-native systems, Kubernetes, and scalable applications.">
+  <title>Mohammed Bilal | Software Developer</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #64748b;
+      --paper: #f8fafc;
+      --card: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --line: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+    }
+
+    .brand { color: var(--ink); font-weight: 800; }
+
+    .nav-links { display: flex; gap: 1.25rem; }
+    .nav-links a { color: var(--ink); font-weight: 700; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.55fr;
+      align-items: center;
+      gap: 3rem;
+      min-height: 520px;
+      padding-block: 5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .button.primary { border-color: var(--accent); background: var(--accent); color: white; }
+
+    .location-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      padding: 1.5rem;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.07);
+    }
+
+    .location-card strong { display: block; margin-bottom: 0.35rem; }
+
+    section { padding-block: 4.5rem; }
+
+    section + section { border-top: 1px solid var(--line); }
+
+    h2 {
+      margin: 0 0 1.5rem;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    h3 { margin: 0 0 0.75rem; }
+
+    .section-intro {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 1.5rem;
+    }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    .tag {
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1e40af;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+
+    .cert-list { display: grid; gap: 0.75rem; }
+
+    .cert {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 1rem 1.1rem;
+    }
+
+    .cert::before {
+      content: "✓";
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-align: center;
+      line-height: 26px;
+      font-weight: 900;
+    }
+
+    footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .location-card { max-width: 360px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 0.75rem; }
+      .nav-links a:first-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary navigation">
+    <div class="container">
+      <a class="brand" href="#top">Mohammed Bilal</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="container hero">
+      <div>
+        <span class="eyebrow">Software Developer</span>
+        <h1>Building reliable, cloud-native systems.</h1>
+        <p class="hero-lead">
+          Software developer experienced in distributed systems, Kubernetes, cloud platforms,
+          microservices, and high-performance backend development.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/mohammedbilal061" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="button" href="https://linkedin.com/in/mohammed-bilal" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="button" href="#skills">Explore my skills</a>
+        </div>
+      </div>
+
+      <aside class="location-card" aria-label="Location">
+        <strong>Based in Bangalore, India</strong>
+        <span>Open to engineering opportunities and technical collaboration.</span>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p class="section-intro">
+          I develop scalable software and cloud-native infrastructure, with a strong foundation
+          in data structures, algorithms, concurrency, API design, and container orchestration.
+          I enjoy solving complex engineering problems and building systems that are practical,
+          resilient, and maintainable.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Languages & Core</h3>
+            <div class="tag-list">
+              <span class="tag">Golang</span><span class="tag">C</span><span class="tag">C++</span>
+              <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Scala</span>
+              <span class="tag">Data Structures & Algorithms</span><span class="tag">Concurrency Patterns</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Cloud & Storage</h3>
+            <div class="tag-list">
+              <span class="tag">Kubernetes</span><span class="tag">Custom Kubectl Controllers</span>
+              <span class="tag">Ceph / CephFS</span><span class="tag">Docker</span><span class="tag">Helm</span>
+              <span class="tag">OpenShift</span><span class="tag">Azure (AKS)</span><span class="tag">GCP (GKE)</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Architecture & Data</h3>
+            <div class="tag-list">
+              <span class="tag">Microservices Architecture</span><span class="tag">gRPC</span>
+              <span class="tag">RESTful APIs</span><span class="tag">GraphQL</span>
+              <span class="tag">Gin Framework</span><span class="tag">PostgreSQL</span>
+              <span class="tag">Cassandra</span><span class="tag">Blob Storage</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Engineering Focus</h3>
+            <p>
+              Cloud-native application development, distributed storage, container orchestration,
+              API services, platform engineering, and performance-oriented backend systems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <h2>Certifications</h2>
+        <div class="cert-list">
+          <div class="cert">Certified Kubernetes Application Developer (CKAD)</div>
+          <div class="cert">Microsoft Certified: Azure Developer Associate</div>
+          <div class="cert">Microsoft Certified: Azure Fundamentals</div>
+          <div class="cert">Microsoft Certified: AI Fundamentals</div>
+          <div class="cert">Microsoft Certified: Data Fundamentals</div>
+          <div class="cert">GitHub Foundations</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Mohammed Bilal · Bangalore, India
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
